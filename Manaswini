@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NICP Kadapa Clinical Pharmacy Suite — Dorsala Manaswini</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-soft: #ccfbf1;
+    --amber: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 92px;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 14px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dept {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #5eead4;
+    line-height: 1.3;
+  }
+  .author-pill {
+    display: inline-block;
+    background: var(--amber);
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 6px;
+  }
+  .header-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hbtn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hbtn-guide { background: var(--amber); color: #0f172a; }
+  .hbtn-saved { background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .hbtn-new { background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .badge {
+    background: var(--teal);
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+  .app-title {
+    margin: 8px 0 10px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #1e293b;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--teal);
+    color: #fff;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .form-banner {
+    border-left: 4px solid var(--teal);
+  }
+  .pill-tag {
+    display: inline-block;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .credit-tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--text);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .status-line {
+    font-size: 12px;
+    color: var(--teal-dark);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+  }
+  .num {
+    background: var(--teal);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .now-btn {
+    background: none;
+    border: none;
+    color: var(--teal-dark);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  label.lbl {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    margin: 10px 0 5px;
+    text-transform: uppercase;
+  }
+  input[type="text"], input[type="number"], input[type="date"], input[type="datetime-local"], select, textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chk-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #f8fafc;
+    cursor: pointer;
+  }
+  .chk-box input { width: 18px; height: 18px; accent-color: var(--teal); margin: 0; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    background: #f0fdfa;
+    color: var(--teal-dark);
+    border: 1px solid #99f6e4;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip:active { background: var(--teal); color: #fff; }
+  .med-row {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .med-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+  }
+  .del-btn {
+    background: #fee2e2;
+    color: var(--danger);
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .add-row-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px dashed var(--teal);
+    background: #f0fdfa;
+    color: var(--teal-dark);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    z-index: 50;
+  }
+  .act-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-save { background: var(--teal); color: #fff; }
+  .btn-copy { background: #e2e8f0; color: var(--navy); }
+  .btn-print { background: var(--navy); color: #fff; }
+  .hidden { display: none !important; }
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 680px;
+    max-height: 82vh;
+    overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    padding: 16px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+  .saved-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 200;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  @media print {
+    header, .bottom-bar, .chips, .add-row-btn, .del-btn, .now-btn { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <div>
+      <div class="dept">DEPT. OF PHARMACY PRACTICE, NICP, KADAPA</div>
+      <div class="author-pill">Prepared by: Dorsala Manaswini</div>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn hbtn-guide" onclick="openModal('guideModal')">Guide</button>
+      <button class="hbtn hbtn-saved" onclick="renderSaved(); openModal('savedModal')">Saved <span class="badge" id="savedCount">0</span></button>
+      <button class="hbtn hbtn-new" onclick="newRecord()">+ New</button>
+    </div>
+  </div>
+  <div class="app-title" id="headerSubtitle">Patient Counselling Record</div>
+  <div class="tabs">
+    <button class="tab active" id="tabBtn1" onclick="switchTab(1)">1. Patient Counselling</button>
+    <button class="tab" id="tabBtn2" onclick="switchTab(2)">2. Medication History</button>
+  </div>
+</header>
+
+<main>
+  <!-- FORM 1: PATIENT COUNSELLING RECORD -->
+  <section id="form1">
+    <div class="card form-banner">
+      <span class="pill-tag">PATIENT COUNSELLING RECORD</span><br>
+      <span class="credit-tag">Prepared by: <strong>Dorsala Manaswini</strong></span>
+      <div style="font-weight:800;font-size:16px;">Department of Pharmacy Practice, NICP, Kadapa</div>
+      <div class="status-line">&#9679; Works 100% offline &bull; Auto-saving draft locally</div>
+      <label class="lbl">PC No. :</label>
+      <input type="text" id="pc_no" placeholder="e.g., PC-01" oninput="saveDraft()">
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">1</span> Patient &amp; Admission Details</div>
+        <button class="now-btn" onclick="setNow('pc_dt')">Set Now</button>
+      </div>
+      <label class="lbl">Date &amp; Time</label>
+      <input type="datetime-local" id="pc_dt" onchange="saveDraft()">
+
+      <label class="lbl">IP / OP No.</label>
+      <input type="text" id="pc_ipop" placeholder="Enter IP or OP Number" oninput="saveDraft()">
+
+      <label class="lbl">DOA (Date of Admission)</label>
+      <input type="date" id="pc_doa" onchange="saveDraft()">
+
+      <div class="grid2">
+        <div>
+          <label class="lbl">Age</label>
+          <input type="text" id="pc_age" placeholder="e.g., 45 Yrs" oninput="saveDraft()">
+        </div>
+        <div>
+          <label class="lbl">Gender</label>
+          <select id="pc_gender" onchange="saveDraft()">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="lbl">Ward &amp; Wing</label>
+      <input type="text" id="pc_ward" placeholder="e.g., General Medicine - Male Ward" oninput="saveDraft()">
+
+      <label class="lbl">Patient Name / Initials</label>
+      <input type="text" id="pc_name" placeholder="Enter Patient Name" oninput="saveDraft()">
+
+      <label class="lbl">Provisional / Final Diagnosis</label>
+      <input type="text" id="pc_diag" placeholder="Enter Diagnosis" oninput="saveDraft()">
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">2</span> Counselling Recipient</div>
+      </div>
+      <label class="lbl">Counseling Provided To :</label>
+      <div class="check-grid">
+        <label class="chk-box"><input type="checkbox" id="pc_to_pat" onchange="saveDraft()"> PATIENT</label>
+        <label class="chk-box"><input type="checkbox" id="pc_to_rep" onchange="saveDraft()"> REPRESENTATIVE</label>
+      </div>
+
+      <label class="lbl">If Patient Representative, Give Reason :</label>
+      <div class="check-list">
+        <label class="chk-box"><input type="checkbox" id="pc_r_unc" onchange="saveDraft()"> PATIENT IS UNCONSCIOUS</label>
+        <label class="chk-box"><input type="checkbox" id="pc_r_lang" onchange="saveDraft()"> LANGUAGE PROBLEM</label>
+        <label class="chk-box"><input type="checkbox" id="pc_r_hear" onchange="saveDraft()"> HEARING PROBLEM</label>
+        <label class="chk-box"><input type="checkbox" id="pc_r_ped" onchange="saveDraft()"> PEDIATRIC PATIENT</label>
+        <label class="chk-box"><input type="checkbox" id="pc_r_oth" onchange="saveDraft()"> OTHERS (SPECIFY) :</label>
+      </div>
+      <input type="text" id="pc_r_other_txt" placeholder="Specify other reason..." style="margin-top:8px;" oninput="saveDraft()">
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">3</span> Counseling Focus &amp; Aids</div>
+      </div>
+      <label class="lbl">Counseled About :</label>
+      <div class="check-list">
+        <label class="chk-box"><input type="checkbox" id="pc_ab_dis" onchange="saveDraft()"> DISEASE / CONDITION</label>
+        <label class="chk-box"><input type="checkbox" id="pc_ab_med" onchange="saveDraft()"> MEDICATION (DOSE, FREQUENCY, ROUTE, TIMING)</label>
+        <label class="chk-box"><input type="checkbox" id="pc_ab_lif" onchange="saveDraft()"> LIFESTYLE MODIFICATIONS &amp; DIET</label>
+        <label class="chk-box"><input type="checkbox" id="pc_ab_adr" onchange="saveDraft()"> POSSIBLE SIDE EFFECTS &amp; PRECAUTIONS</label>
+        <label class="chk-box"><input type="checkbox" id="pc_ab_adh" onchange="saveDraft()"> IMPORTANCE OF MEDICATION ADHERENCE</label>
+      </div>
+
+      <label class="lbl">Counselling Aids Provided :</label>
+      <div class="check-grid">
+        <label class="chk-box"><input type="checkbox" id="pc_aid_pil" onchange="saveDraft()"> PIL / LEAFLET</label>
+        <label class="chk-box"><input type="checkbox" id="pc_aid_pic" onchange="saveDraft()"> PICTOGRAMS</label>
+        <label class="chk-box"><input type="checkbox" id="pc_aid_med" onchange="saveDraft()"> MED. CHART</label>
+        <label class="chk-box"><input type="checkbox" id="pc_aid_ver" onchange="saveDraft()"> VERBAL ONLY</label>
+      </div>
+
+      <label class="lbl">Key Counselling Points Delivered (Tap Chips to Quick-Fill)</label>
+      <textarea id="pc_notes" placeholder="Document specific counselling points given to patient/attender..." oninput="saveDraft()"></textarea>
+      <div class="chips">
+        <button type="button" class="chip" onclick="addChip('pc_notes','Take medications strictly as prescribed; do not skip doses.')">+ Adherence</button>
+        <button type="button" class="chip" onclick="addChip('pc_notes','Complete the full course of antibiotics even if symptoms improve.')">+ Antibiotic Course</button>
+        <button type="button" class="chip" onclick="addChip('pc_notes','Monitor blood glucose/BP regularly and report dizziness or hypoglycemia.')">+ Monitor BP/Sugar</button>
+        <button type="button" class="chip" onclick="addChip('pc_notes','Follow low-salt, low-fat diabetic/cardiac diet and regular walking.')">+ Diet &amp; Exercise</button>
+        <button type="button" class="chip" onclick="addChip('pc_notes','Demonstrated proper inhaler/insulin pen technique and verified teach-back.')">+ Device Technique</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">4</span> Outcome &amp; Sign-Off</div>
+      </div>
+      <label class="lbl">Patient / Representative Understanding Level</label>
+      <select id="pc_understand" onchange="saveDraft()">
+        <option value="">Select Understanding</option>
+        <option>Good (Clearly repeated instructions)</option>
+        <option>Moderate (Needs follow-up reinforcement)</option>
+        <option>Poor (Requires repeat session with attender)</option>
+      </select>
+
+      <label class="lbl">Follow-Up Plan</label>
+      <input type="text" id="pc_followup" placeholder="e.g., Review at next OPD visit / Ward round" oninput="saveDraft()">
+
+      <div class="grid2">
+        <div>
+          <label class="lbl">Pharm.D Student Name</label>
+          <input type="text" id="pc_student" placeholder="Student Name & Roll No." oninput="saveDraft()">
+        </div>
+        <div>
+          <label class="lbl">Preceptor / Faculty Sign</label>
+          <input type="text" id="pc_preceptor" placeholder="Faculty Name" oninput="saveDraft()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM 2: MEDICATION HISTORY INTERVIEW FORM -->
+  <section id="form2" class="hidden">
+    <div class="card form-banner">
+      <span class="pill-tag">MEDICATION HISTORY INTERVIEW FORM</span><br>
+      <span class="credit-tag">Prepared by: <strong>Dorsala Manaswini</strong></span>
+      <div style="font-weight:800;font-size:16px;">Department of Pharmacy Practice, NICP, Kadapa</div>
+      <div class="status-line">&#9679; Works 100% offline &bull; Auto-saving draft locally</div>
+      <label class="lbl">MHI No. :</label>
+      <input type="text" id="mh_no" placeholder="e.g., MHI-01" oninput="saveDraft()">
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">1</span> Patient Demographics</div>
+        <button class="now-btn" onclick="setNow('mh_dt')">Set Now</button>
+      </div>
+      <label class="lbl">Date &amp; Time of Interview</label>
+      <input type="datetime-local" id="mh_dt" onchange="saveDraft()">
+
+      <div class="grid2">
+        <div>
+          <label class="lbl">IP / OP No.</label>
+          <input type="text" id="mh_ipop" placeholder="IP / OP No." oninput="saveDraft()">
+        </div>
+        <div>
+          <label class="lbl">Ward / Unit</label>
+          <input type="text" id="mh_ward" placeholder="Ward / Unit" oninput="saveDraft()">
+        </div>
+      </div>
+
+      <label class="lbl">Patient Name</label>
+      <input type="text" id="mh_name" placeholder="Patient Name" oninput="saveDraft()">
+
+      <div class="grid2">
+        <div>
+          <label class="lbl">Age / Gender</label>
+          <input type="text" id="mh_agegen" placeholder="e.g., 52 / F" oninput="saveDraft()">
+        </div>
+        <div>
+          <label class="lbl">Weight (kg) / Height</label>
+          <input type="text" id="mh_wt" placeholder="e.g., 64 kg" oninput="saveDraft()">
+        </div>
+      </div>
+
+      <label class="lbl">Informant (Source of History)</label>
+      <div class="check-grid">
+        <label class="chk-box"><input type="checkbox" id="mh_src_pat" onchange="saveDraft()"> PATIENT</label>
+        <label class="chk-box"><input type="checkbox" id="mh_src_att" onchange="saveDraft()"> ATTENDER</label>
+        <label class="chk-box"><input type="checkbox" id="mh_src_rx" onchange="saveDraft()"> OLD PRESCRIPTIONS</label>
+        <label class="chk-box"><input type="checkbox" id="mh_src_strip" onchange="saveDraft()"> DRUG STRIPS / BOX</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title"><span class="num">2</span> Medical, Allergy &amp; Social History</div>
+      </div>
+      <label class="lbl">Chief Complaints &amp; Reason for Admission</label>
+      <textarea id="mh_cc" placeholder="Enter presenting complaints..." oninput="saveDraft()"></textarea>
+
+      <label class="lbl">Past Medical History (Tap Chips)</label>
+      <input type="text" id="mh_pmh" placeholder="e.g., T2DM x 8 yrs, HTN x 5 yrs" oninput="saveDraft()">
+      <div class="chips">
+        <button type="button" class="chip" onclick="addChip('mh_pmh','Type 2 Diabetes Mellitus')">+ T2DM</button>
+        <button type="button" class="chip" onclick="addChip('mh_pmh','Hypertension')">+ HTN</button>
+        <button type="button" class="chip" onclick="addChip('mh_pmh','Bronchial Asthma / COPD')">+ Asthma/COPD</button>
+   
