@@ -1,0 +1,452 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NICP Kadapa - Clinical Pharmacy Suite (Prepared by: Dorsala Manaswini)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom large mobile-friendly checkboxes */
+    .clinical-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      min-width: 1.35rem;
+      border: 2px solid #94a3b8;
+      border-radius: 0.375rem;
+      background-color: #ffffff;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+    }
+
+    .clinical-check:checked {
+      background-color: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .clinical-check.mhi-check:checked {
+      background-color: #3730a3;
+      border-color: #3730a3;
+    }
+
+    .clinical-check:checked::before {
+      content: "";
+      width: 0.75rem;
+      height: 0.75rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #ffffff;
+    }
+
+    /* One-tap quick-fill chip styling for Medication History */
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 600;
+      padding: 0.42rem 0.68rem;
+      border-radius: 9999px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .quick-chip:hover {
+      background-color: #eef2ff;
+      border-color: #818cf8;
+      color: #3730a3;
+    }
+
+    .quick-chip:active {
+      transform: scale(0.96);
+      background-color: #4338ca;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+
+    /* Smooth drawer animation */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print, .quick-chip-bar {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 0.65rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- Sticky Top App Header with Credit & Mode Switcher -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-lg no-print">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-3 pb-2.5">
+      <!-- Top Row: Department, Student Credit & Release Guide Button -->
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-teal-300 font-bold">
+              Dept. of Pharmacy Practice, NICP, Kadapa
+            </span>
+            <span class="text-[10px] font-bold bg-amber-400/95 text-slate-950 px-2 py-0.5 rounded-full">
+              Prepared by: <span class="author-credit-display">Dorsala Manaswini</span>
+            </span>
+          </div>
+          <h1 id="topHeaderTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-white mt-0.5 truncate">
+            Patient Counselling Record
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- College Release & Publishing Guide Button -->
+          <button
+            type="button"
+            id="openGuideBtn"
+            title="College Release & Publishing Guide"
+            class="flex items-center gap-1 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 text-xs font-extrabold px-2.5 py-2 rounded-xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="hidden sm:inline">College Guide</span>
+            <span class="sm:hidden">Guide</span>
+          </button>
+
+          <!-- Saved Records Button -->
+          <button
+            type="button"
+            id="openSavedBtn"
+            class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 active:bg-slate-950 text-white text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 rounded-xl border border-slate-700 transition"
+          >
+            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+            <span>Saved</span>
+            <span id="savedCountBadge" class="bg-teal-400 text-slate-950 font-extrabold text-[11px] px-1.5 py-0.2 rounded-full">
+              0
+            </span>
+          </button>
+
+          <!-- New / Clear Button -->
+          <button
+            type="button"
+            id="newFormBtn"
+            title="Start New Record"
+            class="flex items-center gap-1 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 rounded-xl transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Switcher Tabs -->
+      <div class="mt-2.5 grid grid-cols-2 gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80" role="tablist">
+        <button
+          type="button"
+          id="tabCounselling"
+          role="tab"
+          aria-selected="true"
+          class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-teal-600 text-white shadow transition"
+        >
+          <span>1. Patient Counselling</span>
+        </button>
+        <button
+          type="button"
+          id="tabMedicationHistory"
+          role="tab"
+          aria-selected="false"
+          class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-700/60 transition"
+        >
+          <span>2. Medication History</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PATIENT COUNSELLING RECORD                                    -->
+  <!-- ===================================================================== -->
+  <main id="viewCounselling" class="max-w-3xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+
+    <!-- Institutional Header Banner & PC No. -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 print-card">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">
+              Patient Counselling Record
+            </span>
+            <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+              Prepared by: <strong class="text-slate-900 author-credit-display">Dorsala Manaswini</strong>
+            </span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">
+            Department of Pharmacy Practice, NICP, Kadapa
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            <span>Works 100% offline &bull; Auto-saving draft locally</span>
+          </p>
+        </div>
+
+        <!-- PC No. Box -->
+        <div class="w-full sm:w-48 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <label for="pcNo" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            PC No. :
+          </label>
+          <input
+            type="text"
+            id="pcNo"
+            data-form="pc"
+            data-field="pcNo"
+            placeholder="e.g., PC-01"
+            class="w-full bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Section 1: Patient & Admission Details -->
+      <div class="mt-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-3 flex items-center gap-2">
+          <span class="w-5 h-5 rounded-md bg-teal-700 text-white text-[11px] flex items-center justify-center font-bold">1</span>
+          Patient &amp; Admission Details
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- DATE & TIME -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="dateTime" class="text-xs font-bold uppercase text-slate-700">DATE &amp; TIME</label>
+              <button type="button" id="setNowBtn" class="text-[11px] font-semibold text-teal-700 hover:underline no-print">
+                Set Now
+              </button>
+            </div>
+            <input
+              type="datetime-local"
+              id="dateTime"
+              data-form="pc"
+              data-field="dateTime"
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <!-- IP/OP NO. -->
+          <div>
+            <label for="ipOpNo" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              IP / OP NO.
+            </label>
+            <input
+              type="text"
+              id="ipOpNo"
+              data-form="pc"
+              data-field="ipOpNo"
+              placeholder="Enter IP or OP Number"
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <!-- DOA -->
+          <div>
+            <label for="pcDoa" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              DOA (Date of Admission)
+            </label>
+            <input
+              type="date"
+              id="pcDoa"
+              data-form="pc"
+              data-field="doa"
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <!-- AGE & GENDER Row -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="pcAge" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                AGE
+              </label>
+              <input
+                type="text"
+                id="pcAge"
+                data-form="pc"
+                data-field="age"
+                placeholder="e.g., 45 Yrs"
+                class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="pcGender" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                GENDER
+              </label>
+              <select
+                id="pcGender"
+                data-form="pc"
+                data-field="gender"
+                class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-2.5 py-2.5 text-sm text-slate-900 outline-none"
+              >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- WARD & WING -->
+          <div>
+            <label for="wardWing" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              WARD &amp; WING
+            </label>
+            <input
+              type="text"
+              id="wardWing"
+              data-form="pc"
+              data-field="wardWing"
+              placeholder="e.g., Male Medical Ward - A"
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+
+          <!-- SPECIALITY -->
+          <div>
+            <label for="speciality" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              SPECIALITY
+            </label>
+            <input
+              type="text"
+              id="speciality"
+              data-form="pc"
+              data-field="speciality"
+              placeholder="e.g., General Medicine"
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- DIAGNOSIS & TREATMENT DETAILS -->
+        <div class="mt-3">
+          <label for="diagnosisTreatment" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+            DIAGNOSIS &amp; TREATMENT DETAILS
+          </label>
+          <textarea
+            id="diagnosisTreatment"
+            data-form="pc"
+            data-field="diagnosisTreatment"
+            rows="3"
+            placeholder="Enter provisional/final diagnosis and prescribed medications..."
+            class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Counseling Recipient -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 print-card">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-3 flex items-center gap-2">
+        <span class="w-5 h-5 rounded-md bg-teal-700 text-white text-[11px] flex items-center justify-center font-bold">2</span>
+        Counseling Recipient
+      </h3>
+
+      <div class="mb-4">
+        <p class="text-xs font-bold uppercase text-slate-700 mb-2">COUNSELING PROVIDED TO :</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/50 cursor-pointer transition">
+            <input type="checkbox" data-form="pc" data-field="recipient_patient" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-bold text-slate-800">PATIENT</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/50 cursor-pointer transition">
+            <input type="checkbox" data-form="pc" data-field="recipient_representative" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-bold text-slate-800">REPRESENTATIVE</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/80">
+        <p class="text-xs font-bold uppercase text-slate-700 mb-2.5">
+          IF PATIENT REPRESENTATIVE, GIVE REASON :
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-form="pc" data-field="repReason_unconscious" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">PATIENT IS UNCONSCIOUS</span>
+          </label>
+
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-form="pc" data-field="repReason_language" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">LANGUAGE PROBLEM</span>
+          </label>
+
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-form="pc" data-field="repReason_hearing" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">HEARING PROBLEM</span>
+          </label>
+
+          <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400 transition">
+            <input type="checkbox" data-form="pc" data-field="repReason_pediatric" class="clinical-check" />
+            <span class="text-xs sm:text-sm font-semibold text-slate-800">PEDIATRIC PATIENT</span>
+          </label>
+
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
+            <label class="flex items-center gap-3 cursor-pointer shrink-0">
+              <input type="checkbox" data-form="pc" data-field="repReason_othersCheck" class="clinical-check" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">OTHERS (SPECIFY) :</span>
+            </label>
+            <input
+              type="text"
+              data-form="pc"
+              data-field="repReason_othersText"
+              placeholder="Specify other reason..."
+              class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-teal-600 rounded-lg px-3 py-1.5 text-sm text-slate-900 outline-none"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Counseling Focus & Aids -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 print-card">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-3 flex items-center gap-2">
+        <span class="w-5 h-5 rounded-md bg-teal-700 text-white text-[11px] flex items-center justify-center font-bold">3</span>
+        Counseling Focus &amp; Aids
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- COUNSELED ABOUT -->
+        <div class="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200/80">
+          <p class="text-xs font-bold uppercase text-slate-700 mb-2.5">COUNSELED ABOUT :</p>
+          <div cl
